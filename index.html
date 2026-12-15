@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>남기고 간 30초</title>
+  <meta name="description" content="오래 비운 뒤 다시 연 30초 잡기 판. 끊긴 자리에서 반영 전 점수를 미리 보고 이어 한다." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <p class="eyebrow" id="eyebrow">오래 비운 자리</p>
+      <h1>남기고 간 30초</h1>
+      <p class="sub" id="sub"></p>
+    </header>
+
+    <section class="preview" id="preview" hidden>
+      <p class="preview-kicker" id="previewKicker">아직 반영 전</p>
+      <p class="preview-face" id="previewFace"></p>
+      <p class="preview-score" id="previewScore"></p>
+      <p class="preview-note" id="previewNote"></p>
+      <button type="button" id="resume" class="primary">그대로 이어하기</button>
+    </section>
+
+    <section class="hud" aria-label="현재 판">
+      <p class="time"><span id="time">16.0</span><span class="time-unit">초 남음</span></p>
+      <p class="counts"><span>잡음 <b id="catches">0</b></span><span>놓침 <b id="misses">0</b></span></p>
+    </section>
+
+    <div class="stage">
+      <div class="board" id="board">
+        <div class="lane" data-lane="0"><span class="stood" id="stood0" hidden>서 있던 칸</span></div>
+        <div class="lane" data-lane="1"><span class="stood" id="stood1" hidden>서 있던 칸</span></div>
+        <div class="lane" data-lane="2"><span class="stood" id="stood2" hidden>서 있던 칸</span></div>
+        <div class="basket" id="basket"></div>
+        <div class="empty" id="empty" hidden>
+          <p>남겨 둔 판이 없습니다.</p>
+          <button type="button" id="start" class="primary">30초 시작</button>
+          <button type="button" id="showSample" class="texty">예시로 둔 끊긴 판 보기</button>
+        </div>
+        <div class="result" id="result" hidden>
+          <p class="result-kicker" id="resultKicker"></p>
+          <p class="result-score" id="resultScore"></p>
+          <p class="result-formula" id="resultFormula"></p>
+          <p class="result-measure" id="resultMeasure"></p>
+          <button type="button" id="again" class="primary">한 판 더</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls" id="controls">
+      <button type="button" id="left" aria-label="왼쪽으로 이동">←</button>
+      <button type="button" id="right" aria-label="오른쪽으로 이동">→</button>
+    </div>
+    <p class="live" id="live" aria-live="polite"></p>
+    <p class="banner" id="banner" hidden></p>
+
+    <footer class="about">
+      <p id="problem">오래 쉬고 돌아온 사람이 30초 판을 중간에 끊긴 뒤 다시 열면, 서 있던 칸과 곧 반영될 점수를 몰라 판을 나간다.</p>
+      <p id="difference">보통의 낙하 잡기는 처음 판부터 다시 시작하고 많이 잡을수록 이긴다. 이 판은 오래 비운 끊긴 자리를 그대로 열고, 그 순간에만 반영 전 점수를 보여 주며, 앞면이면 놓친 수가 점수가 된다.</p>
+      <p id="scope">계정, 다른 사람과의 대전, 실력으로만 가르는 순위는 없다. 실제 조작 시간은 한 판에 30초를 넘기지 않는다. 통신 없이 이 페이지만으로 동작하고, 이어하기는 이 브라우저에만 남는다. 저장이 막히면 이번 판만 할 수 있다.</p>
+      <p id="method">측정은 이 브라우저 한 판뿐이다. 미리보기가 열린 뒤 첫 입력까지 걸린 시간과, 그 판을 끝까지 마쳤는지를 결과 화면에 적는다. 사람 수와 효과 크기는 추정이며 재지 않았다. 반영 점수가 동전 면의 식과 다르거나, 조작 시간이 30초를 넘거나, 미리보기 없이 점수가 먼저 확정되면 실패다.</p>
+      <p id="sampleNote" hidden></p>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
